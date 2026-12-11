@@ -843,7 +843,9 @@
      "loom": null
     }
    ],
-   "notes": [],
+   "notes": [
+    "Doc rewritten 2026-12-11 (drift HIGH): \"Add webmcp: true\" now uses webmcp: true (was annotations/readOnlyHint), core webmcp.ts likewise, deleteOrder snippet shortened; harness updated verbatim."
+   ],
    "probed": false
   },
   {
