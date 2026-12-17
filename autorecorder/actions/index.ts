@@ -10,6 +10,7 @@ import { waitForPageReady } from '../core/page-ready';
 import {
   runA2uiDynamicAction,
   runAgentTriggerAction,
+  runChatControlsAction,
   runGenuiAction,
   runHeadlessThreadsAction,
   runKeyboardSendAction,
@@ -47,6 +48,8 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'components-transports': runKeyboardSendAction,
   'open-generative-ui': runOpenGenUiAction,
   'programmatic-control': runAgentTriggerAction,
+  // Open, close, and feedback: open-state -> programmatic -> feedback routes, each feature clicked and checked.
+  'chat-controls': runChatControlsAction,
   'mcp-apps': runPromptOrError,
   'tool-based': runPromptOrError,
   // The slot markers' copy badges are <button>s labelled "Input.SendButton", which the shared

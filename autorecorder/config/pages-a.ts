@@ -25,13 +25,14 @@ export const PAGES_A = [
   },
   {
     id: 'chat-controls', name: 'Prebuilt Components - Chat Controls', videoName: 'ChatControls',
-    docPath: 'prebuilt-components/chat-controls', route: 'prebuilt-components/chat-controls/feedback',
-    ideFile: 'frontend/app/prebuilt-components/chat-controls/feedback/page.tsx', startLine: 1, endLine: 32,
+    // Doc order: open-state (the take starts here), then programmatic and feedback (runChatControlsAction).
+    docPath: 'prebuilt-components/chat-controls', route: 'prebuilt-components/chat-controls/open-state',
+    ideFile: 'frontend/app/prebuilt-components/chat-controls/open-state/page.tsx', startLine: 1, endLine: 19,
     extraTabs: [
-      { filePath: 'frontend/app/prebuilt-components/chat-controls/open-state/page.tsx', startLine: 1, endLine: 19 },
-      { filePath: 'frontend/app/prebuilt-components/chat-controls/programmatic/page.tsx', startLine: 1, endLine: 37 },
+      { filePath: 'frontend/app/prebuilt-components/chat-controls/programmatic/page.tsx', startLine: 1, endLine: 47 },
+      { filePath: 'frontend/app/prebuilt-components/chat-controls/feedback/page.tsx', startLine: 1, endLine: 32 },
     ],
-    prompt: 'Give me a link to the React docs and a short heading.',
+    prompt: 'Give me a link to the React docs and a short heading.', // feedback route: the reply the thumbs rate
   },
   {
     id: 'programmatic-control', name: 'Programmatic Control', videoName: 'ProgrammaticControl',

@@ -803,3 +803,169 @@ export const runVoiceMicAction: PageActionHandler = async (page, _config, _root,
   if (!reply) ctx.fail(`No reply to the transcribed prompt "${text}".`);
   await glideTo(page, page.locator(assistant).last(), 2500);
 };
+
+// ---------------------------------------------------------------------------------------------
+// Open, close, and feedback (prebuilt-components/chat-controls): the page's three tasks, in doc
+// order, one route each. The sidebar's own toggle names its state: "Close chat" while the sidebar
+// is open, "Open chat" while it is closed.
+// ---------------------------------------------------------------------------------------------
+const CHAT_CONTROLS = '/prebuilt-components/chat-controls/';
+const CHAT_TOGGLE = '[data-testid="copilot-chat-toggle"]';
+
+const sidebarIsOpen = async (page: Page): Promise<boolean> =>
+  (await page.locator(CHAT_TOGGLE).first().getAttribute('aria-label').catch(() => null)) === 'Close chat';
+
+/** Wait for the sidebar to be open / closed; a miss fails the take. */
+async function sidebarShould(page: Page, ctx: ActionContext, open: boolean, why: string): Promise<void> {
+  const want = open ? 'Close chat' : 'Open chat';
+  const ok = await page
+    .waitForFunction(([sel, w]) => document.querySelector(sel)?.getAttribute('aria-label') === w, [CHAT_TOGGLE, want], {
+      timeout: 8000,
+      polling: 200,
+    })
+    .then(() => true, () => false);
+  void checkpoint('sidebar', why, () => page.locator(CHAT_TOGGLE).first().getAttribute('aria-label').catch(() => null), {
+    ok: () => ok,
+  });
+  if (!ok) ctx.fail(`${why}: the sidebar did not ${open ? 'open' : 'close'}.`);
+  await sleep(2200);
+}
+
+/** A button the page itself renders (by its exact text), not the sidebar's icon toggle of the same name. */
+const pageButton = (page: Page, text: string) =>
+  page.locator('button:not([data-testid])').filter({ hasText: new RegExp(`^${text}$`) }).first();
+
+/**
+ * Wait until the centre of `target` is really what a click there hits (read-only). The dev
+ * inspector's launcher sits over the sidebar header's close button, and its window, if a click
+ * opens it, stays open across routes and covers the chat: a click on it is not the page's click.
+ */
+async function waitUncovered(target: Locator, timeoutMs = 15000): Promise<boolean> {
+  const until = Date.now() + timeoutMs;
+  while (Date.now() < until) {
+    const hit = await target
+      .evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !!at && (at === el || el.contains(at));
+      })
+      .catch(() => false);
+    if (hit) return true;
+    await sleep(400);
+  }
+  return false;
+}
+
+/** Glide to an icon button and click it once nothing covers it; false (and the take fails) if it stays covered. */
+async function clickUncovered(page: Page, ctx: ActionContext, target: Locator, what: string): Promise<boolean> {
+  await glideTo(page, target, 500);
+  if (!(await waitUncovered(target))) {
+    ctx.fail(`${what} is covered by another element; the click would not reach it.`);
+    return false;
+  }
+  mark('click', what);
+  await glideClick(page, target);
+  return true;
+}
+
+/**
+ * The CopilotKit dev inspector's launcher (top right) sits on the sidebar header's close button.
+ * Hide it the way a person does: hover the launcher, click "Hide Inspector for a day" on its card.
+ */
+async function hideDevInspector(page: Page): Promise<void> {
+  const launcher = page.locator('cpk-web-inspector').first();
+  const hide = page.getByText('Hide Inspector for a day', { exact: true }).first();
+  const box = await launcher.boundingBox().catch(() => null);
+  if (!box || box.width === 0) return;
+  // The card it shows by itself after a page load changes layout as it comes and goes: let it go first.
+  await hide.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+  await glideTo(page, launcher, 900);
+  if (!(await hide.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false))) return;
+  await sleep(600); // the card has finished sliding in
+  mark('click', 'Hide Inspector for a day');
+  await glideClick(page, hide);
+  await sleep(1200);
+  // A click that lands on another item of the card opens the inspector window over the page: close it.
+  const after = await launcher.boundingBox().catch(() => null);
+  if (after && after.width > 200) {
+    const close = page.getByRole('button', { name: 'Close Web Inspector' }).first();
+    if (await close.isVisible().catch(() => false)) {
+      mark('click', 'Close Web Inspector');
+      await glideClick(page, close);
+      await sleep(1000);
+    }
+  }
+}
+
+async function clickPageButton(page: Page, text: string): Promise<void> {
+  const btn = pageButton(page, text);
+  await btn.waitFor({ state: 'visible', timeout: 30000 });
+  mark('click', text);
+  await glideClick(page, btn);
+}
+
+const chatControlsTake: PageActionHandler = async (page, config, root, ctx) => {
+  // The next routes are on the same app as the first (its origin, not a per-file port default).
+  const origin = new URL(page.url()).origin;
+  // 1. "Control the open state from your own UI": <CopilotSidebar open={chatOpen} onOpenChange={setChatOpen} />.
+  await sleep(2500);
+  await hideDevInspector(page);
+  await sidebarShould(page, ctx, false, 'open-state: the controlled sidebar starts closed (useState(false))');
+  await clickPageButton(page, 'Ask the assistant');
+  await sidebarShould(page, ctx, true, 'open-state: the nav button opens the sidebar');
+  // The sidebar's close button only *requests* the change; onOpenChange={setChatOpen} feeds it back into `open`.
+  // (While the sidebar is open its panel covers the toggle, so the header's X is the way to close it.)
+  if (await clickUncovered(page, ctx, page.locator('[data-testid="copilot-close-button"]').first(), 'sidebar close (X)')) {
+    await sidebarShould(page, ctx, false, 'open-state: the sidebar close button closes it through onOpenChange');
+  }
+
+  // 2. "Programmatically open or close the chat": setModalOpen from buttons outside the chat.
+  mark('demo', CHAT_CONTROLS + 'programmatic');
+  await page.goto(origin + CHAT_CONTROLS + 'programmatic', { waitUntil: 'load' }).catch(() => {});
+  await pageButton(page, 'Ask the assistant').waitFor({ state: 'visible', timeout: 60000 });
+  // As loaded, <CopilotSidebar defaultOpen={false} /> opens itself after hydration (FINDINGS minor note):
+  // the clip shows that as it is, then the toggle closes it.
+  await sleep(4000);
+  if (await sidebarIsOpen(page)) {
+    await clickPageButton(page, 'Close chat');
+    await sidebarShould(page, ctx, false, 'programmatic: the toggle (setModalOpen(!isModalOpen)) closes the sidebar');
+  }
+  await clickPageButton(page, 'Ask the assistant');
+  await sidebarShould(page, ctx, true, 'programmatic: OpenChatButton (setModalOpen(true)) opens the sidebar');
+  await clickPageButton(page, 'Close chat');
+  await sidebarShould(page, ctx, false, 'programmatic: the toggle reads "Close chat" and closes the sidebar');
+  await clickPageButton(page, 'Open chat');
+  await sidebarShould(page, ctx, true, 'programmatic: the toggle reads "Open chat" and opens the sidebar');
+
+  // 3. "Capture message feedback": a reply, then thumbs up and thumbs down. Each handler calls
+  // analytics.track, which the page's stub writes into its log above the chat.
+  mark('demo', CHAT_CONTROLS + 'feedback');
+  await page.goto(origin + CHAT_CONTROLS + 'feedback', { waitUntil: 'load' }).catch(() => {});
+  await page.locator('textarea').first().waitFor({ state: 'visible', timeout: 60000 });
+  await sleep(2500);
+  await keyboardSend(page, config, root, ctx);
+  const log = page.locator('#feedback-log');
+  const thumbs = [
+    { testId: 'copilot-thumbs-up-button', label: 'Good response', value: 'up', handler: 'onThumbsUp' },
+    { testId: 'copilot-thumbs-down-button', label: 'Bad response', value: 'down', handler: 'onThumbsDown' },
+  ];
+  for (const t of thumbs) {
+    const btn = page.locator(`[data-testid="${t.testId}"]`).last();
+    if (!(await btn.waitFor({ state: 'visible', timeout: 15000 }).then(() => true, () => false))) {
+      ctx.fail(`No "${t.label}" button on the assistant reply (messageView.assistantMessage.${t.handler}).`);
+      return;
+    }
+    if (!(await clickUncovered(page, ctx, btn, t.label))) return;
+    const logged = await log
+      .filter({ hasText: `"value":"${t.value}"` })
+      .waitFor({ state: 'visible', timeout: 8000 })
+      .then(() => true, () => false);
+    void checkpoint('feedback', `${t.label}: ${t.handler} ran (analytics.track logged value "${t.value}")`, () => probeText(log), {
+      ok: () => logged,
+    });
+    if (!logged) ctx.fail(`Clicking "${t.label}" did not run ${t.handler} (nothing logged).`);
+    await sleep(2000);
+  }
+  await glideTo(page, log, 3500);
+};
+export const runChatControlsAction: PageActionHandler = chatControlsTake;

@@ -50,6 +50,7 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilot
 - Chat controls: `analytics` is never defined. Headless Threads: `agent` and `verifyAppSession` are never defined. WebMCP: `searchOrders` is never defined.
 - Standard catalog: the component links under `generative-ui/components/standard-catalog/*` are dead on the `.md` export.
 - Next.js dev "N Issues" badge (`CopilotKitProvider`'s `Date.now()` under `cacheComponents`) is hidden in `next.config.ts`.
+- Open, close, and feedback: `<CopilotSidebar defaultOpen={false} />` does not stay closed: the sidebar renders closed, then opens itself about 1 s after load (two probes, `@copilotkit/react-core` 1.93.0). The page's controlled `open` / `onOpenChange` keeps it closed, and the open/close buttons and thumbs feedback work.
 
 ## Build-only
 
