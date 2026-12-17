@@ -2,7 +2,7 @@
 
 > Bring your own component library. Have the agent emit a JSON spec and render allowed component types through a typed React registry.
 
-> **Not available for Agno yet.** The code on this page comes from the showcase's `declarative-json-render` demo, and Agno doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/generative-ui/json-render), [LangGraph (Python)](/langgraph-python/generative-ui/json-render), [LangGraph (TypeScript)](/langgraph-typescript/generative-ui/json-render).
+> **Not available for Agno yet.** The code on this page comes from the showcase's `declarative-json-render` demo, and Agno doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/generative-ui/json-render), [LangChain (Python)](/langgraph-python/generative-ui/json-render), [LangChain (JavaScript)](/langgraph-typescript/generative-ui/json-render).
 
 You have a chat surface and you want the agent to draw a dashboard from a typed JSON spec. By the end of this guide, the agent will emit a `{ root, elements }` object, and [`@json-render/react`](https://www.npmjs.com/package/@json-render/react) will render it through your React component registry.
 

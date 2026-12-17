@@ -2,7 +2,7 @@
 
 > Stream a structured sales dashboard through Hashbrown's UI kit and progressive JSON parser.
 
-> **Not available for Agno yet.** The code on this page comes from the showcase's `declarative-hashbrown` demo, and Agno doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/generative-ui/hashbrown), [LangGraph (Python)](/langgraph-python/generative-ui/hashbrown), [LangGraph (TypeScript)](/langgraph-typescript/generative-ui/hashbrown).
+> **Not available for Agno yet.** The code on this page comes from the showcase's `declarative-hashbrown` demo, and Agno doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/generative-ui/hashbrown), [LangChain (Python)](/langgraph-python/generative-ui/hashbrown), [LangChain (JavaScript)](/langgraph-typescript/generative-ui/hashbrown).
 
 You want a dashboard to appear while the agent is still answering. Hashbrown parses the agent's JSON as it streams and renders each finished component from your UI kit.
 
