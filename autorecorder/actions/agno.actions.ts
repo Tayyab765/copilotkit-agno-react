@@ -241,7 +241,7 @@ async function showErrorBanner(page: Page): Promise<void> {
  * message appeared), while type + Enter works on the same page. Then wait for the reply as usual.
  */
 const RENDERS_SURFACE = (id: string) => /^components/.test(id);
-const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
+const keyboardSend: PageActionHandler = async (page, config, root, ctx) => {
   const { getAssistantMessageCount } = await import('../core/actions');
   const input = page.locator('textarea:visible, [contenteditable="true"]:visible').first();
   await input.waitFor({ state: 'visible', timeout: 60000 });
@@ -284,8 +284,6 @@ const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
     ctx.fail('The run failed with an error banner (see the details shown in the clip).');
     return;
   }
-  // A reply is either assistant text or a new generative-UI surface; record both.
-  void checkpoint('reply', 'agent reply rendered', lastReply(page), { ok: (seen) => errored === false || seen !== null });
   // Only the Components pages render a surface. Hashbrown / JSON Render draw inside the assistant
   // message and the threads / shared-state pages render none, so a surface check there always
   // failed.
@@ -297,6 +295,17 @@ const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
   if (RENDERS_SURFACE(config.id)) {
     for (let i = 0; i < 30 && (await newSurfacesShown(page, surfacesBefore)).shown === 0; i++) await sleep(1000);
   }
+  // Components pages: when the first question rendered nothing, ask a second, similar one (other
+  // product names and values, `prompts[1]` in the page config). Never when the first one rendered.
+  const fallback = config.prompts?.[1];
+  if (RENDERS_SURFACE(config.id) && fallback && (await newSurfacesShown(page, surfacesBefore)).shown === 0) {
+    mark('retry', 'the first question rendered nothing');
+    await sleep(2000);
+    await keyboardSend(page, { ...config, prompt: fallback, prompts: undefined }, root, ctx);
+    return;
+  }
+  // A reply is either assistant text or a new generative-UI surface; record both.
+  void checkpoint('reply', 'agent reply rendered', lastReply(page), { ok: (seen) => errored === false || seen !== null });
   if (RENDERS_SURFACE(config.id)) void checkpoint('genui', 'generative-UI surface rendered with visible content', async () => {
     const s = await newSurfacesShown(page, surfacesBefore);
     return s.added > 0 && s.shown > 0 ? `${s.added} new surface(s), ${s.shown} with visible content (root box ${s.rootBox})` : null;
@@ -345,12 +354,15 @@ export const runKeyboardSendAction: PageActionHandler = keyboardSend;
 type Step =
   | { goto: string; holdMs?: number }
   | { click: string; holdMs?: number; optional?: boolean }
-  | { select: number; value: string }
+  | { select: number | string; value: string } // number: nth <select>; string: a selector
+  | { fill: string; text: string } // type `text` into the field matching the selector
   | { prompt: string }
   | { waitText: string; timeoutMs?: number }
   | { waitGone: string; timeoutMs?: number }
   | { press: string; holdMs?: number }
   | { attach: string; holdMs?: number }
+  // The page's own UI must show `sel` (Playwright selector) within timeoutMs, or the take fails with `why`.
+  | { waitSel: string; why: string; timeoutMs?: number }
   | { holdMs: number };
 
 const BASE = process.env.FRONTEND_URL || 'http://localhost:3180';
@@ -363,6 +375,14 @@ function scripted(steps: Step[]): PageActionHandler {
         mark('demo', s.goto);
         await page.goto(BASE + s.goto, { waitUntil: 'load' }).catch(() => {});
         await sleep(s.holdMs ?? 4000);
+      } else if ('waitSel' in s) {
+        const loc = page.locator(s.waitSel).first();
+        const ok = await waitForUiOrRunEnd(page, loc, { timeoutMs: s.timeoutMs ?? 120000 })
+          .then((r) => !!r.ui).catch(() => false);
+        const shown = ok || (await loc.isVisible().catch(() => false));
+        void checkpoint('ui', s.why, async () => (shown ? s.waitSel : null));
+        if (!shown) { ctx.fail(`${s.why}: never appeared (${s.waitSel}).`); return; }
+        await glideTo(page, loc, 2000);
       } else if ('click' in s) {
         const el = page.getByText(s.click, { exact: false }).first();
         // optional: a control that only shows sometimes (the dev inspector's hide button); absent = skip, not a 60 s stall.
@@ -373,8 +393,18 @@ function scripted(steps: Step[]): PageActionHandler {
         if (!seen) continue;
         await glideClick(page, el);
         await sleep(s.holdMs ?? 1500);
+      } else if ('fill' in s) {
+        // Type into a form field of the page at a human pace, as a person fills it in.
+        const el = page.locator(s.fill).first();
+        await el.waitFor({ state: 'visible', timeout: 60000 });
+        mark('click', s.fill);
+        await glideClick(page, el);
+        await sleep(300);
+        await page.keyboard.press('Control+A');
+        await page.keyboard.type(s.text, { delay: 90 });
+        await sleep(1200);
       } else if ('select' in s) {
-        const el = page.locator('select').nth(s.select);
+        const el = typeof s.select === 'string' ? page.locator(s.select).first() : page.locator('select').nth(s.select);
         await glideTo(page, el, 600);
         await el.selectOption(s.value);
         await sleep(1200);
@@ -419,6 +449,15 @@ function scripted(steps: Step[]): PageActionHandler {
   };
 }
 export const SCRIPTED: Record<string, PageActionHandler> = {
+  // Shared State (read and write): the UI writes the preferences (language Spanish, a name), the
+  // agent reads them back (answers with the name, in Spanish) and writes a note the Notes card lists.
+  'shared-state': scripted([
+    { select: '[data-testid="pref-language"]', value: 'Spanish' },
+    { fill: '[data-testid="pref-name"]', text: 'Sara' },
+    { prompt: 'What is my name and which language do I prefer? Also add a note that I love hiking.' },
+    { waitSel: '[data-testid="note-item"]', why: 'The agent never wrote a note into shared state (Notes card stays empty)', timeoutMs: 60000 },
+    { holdMs: 3000 },
+  ]),
   // The doc's attach path (+ button, pick a file), not the showcase's "Try with sample image"
   // button (that click attaches nothing).
   multimodal: scripted([
@@ -494,6 +533,14 @@ const genuiTake: PageActionHandler = async (page, config, _root, ctx) => {
   for (let i = 0; i < 15 && shown === 0 && after > before; i++) {
     await sleep(1000);
     shown = await shownNow();
+  }
+  // Nothing rendered for the first question: ask a second, similar one (`prompts[1]`), once.
+  const fallback = config.prompts?.[1];
+  if (!(after > before && shown > 0) && fallback) {
+    mark('retry', 'the first question rendered nothing');
+    await sleep(2000);
+    await genuiTake(page, { ...config, prompt: fallback, prompts: undefined }, _root, ctx);
+    return;
   }
   void surfaceContent;
   const reply = await lastReply(page)();
@@ -673,7 +720,9 @@ const renderingInAppTake: PageActionHandler = async (page, config, root, ctx) =>
  */
 export const runRenderingInAppAction: PageActionHandler = scripted([
   { waitText: 'Project launch', timeoutMs: 30000 },
-  { prompt: 'Hi! What can you see?' },
+  { prompt: 'What is in my Project launch?' },
+  { prompt: 'Mark "Build a prototype" as done.' },
+  { holdMs: 4000 },
 ]);
 // ---------------------------------------------------------------------------------------------
 // Threads pages (they need a valid Intelligence key, QA-RULES §9a).

@@ -28,6 +28,7 @@ export const PAGES_B = [
     ideFile: 'frontend/app/generative-ui/components/providers.tsx', startLine: 1, endLine: 14,
     extraTabs: [{ filePath: 'frontend/app/generative-ui/components/page.tsx', startLine: 1, endLine: 7 }],
     prompt: 'Show a card with a bar chart of plan prices: Starter 10, Team 30, Enterprise 99, and a Buy button.',
+    prompts: ['Show a card with a bar chart of plan prices: Starter 10, Team 30, Enterprise 99, and a Buy button.', 'Show a card with a bar chart of subscription prices: Basic 15, Pro 45, Premium 120, and a Subscribe button.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
@@ -91,42 +92,48 @@ export const PAGES_B = [
     id: 'components-catalogs', name: 'Generative UI - Components: Catalogs', videoName: 'ComponentsCatalogs',
     docPath: 'generative-ui/components/catalogs', route: 'generative-ui/components-sub/catalogs',
     ideFile: 'frontend/app/generative-ui/components-sub/catalogs/catalog.tsx', startLine: 1, endLine: 42,
-    prompt: "Show me two running shoes as product cards in a grid.",
+    prompt: 'Show me two running shoes as product cards in a grid.',
+    prompts: ['Show me two running shoes as product cards in a grid.', 'Show me two hiking boots as product cards in a grid.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
     id: 'components-surfaces', name: 'Generative UI - Components: Surfaces', videoName: 'ComponentsSurfaces',
     docPath: 'generative-ui/components/surfaces', route: 'generative-ui/components-sub/surfaces',
     ideFile: 'frontend/app/generative-ui/components-sub/surfaces/page.tsx', startLine: 10, endLine: 47,
-    prompt: "Show two running shoes in the featured products area: AeroRun 79 dollars image https://picsum.photos/200, Trail 59 dollars image https://picsum.photos/201. No questions.",
+    prompt: 'Show two running shoes in the featured products area: AeroRun 79 dollars image https://picsum.photos/200, Trail 59 dollars image https://picsum.photos/201. No questions.',
+    prompts: ['Show two running shoes in the featured products area: AeroRun 79 dollars image https://picsum.photos/200, Trail 59 dollars image https://picsum.photos/201. No questions.', 'Show two hiking boots in the featured products area: SummitPro 129 dollars image https://picsum.photos/202, RidgeLite 99 dollars image https://picsum.photos/203. No questions.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
     id: 'components-theming', name: 'Generative UI - Components: Theming', videoName: 'ComponentsTheming',
     docPath: 'generative-ui/components/theming', route: 'generative-ui/components-sub/theming',
     ideFile: 'frontend/app/generative-ui/components-sub/theming/page.tsx', startLine: 1, endLine: 24,
-    prompt: "Show me a card with a title, a short description and a primary button.",
+    prompt: 'Show me a card with a title, a short description and a primary button.',
+    prompts: ['Show me a card with a title, a short description and a primary button.', 'Show me a card titled SummitPro boots with a short description and a Buy button.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 60000, replyStreamMs: 60000 },
   },
   {
     id: 'components-transports', name: 'Generative UI - Components: Transports', videoName: 'ComponentsTransports',
     docPath: 'generative-ui/components/transports', route: 'generative-ui/components-sub/transports',
     ideFile: 'frontend/app/generative-ui/components-sub/transports/page.tsx', startLine: 1, endLine: 14,
-    prompt: "Show me a card with a seats slider and a price label.",
+    prompt: 'Show me a card with a seats slider and a price label.',
+    prompts: ['Show me a card with a seats slider and a price label.', 'Show me a card with a storage slider and a monthly price label.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
     id: 'components-state-actions', name: 'Generative UI - Components: State and actions', videoName: 'ComponentsStateActions',
     docPath: 'generative-ui/components/state-and-actions', route: 'generative-ui/components-sub/state-and-actions',
     ideFile: 'frontend/app/generative-ui/components-sub/state-and-actions/catalog.tsx', startLine: 16, endLine: 53,
-    prompt: "Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.",
+    prompt: 'Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.',
+    prompts: ['Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.', 'Show me product cards for productId boot-1 named Summit and productId boot-2 named Ridge.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 60000, replyStreamMs: 60000 },
   },
   {
     id: 'components-markdown-mode', name: 'Generative UI - Components: Markdown mode', videoName: 'ComponentsMarkdownMode',
     docPath: 'generative-ui/components/markdown-mode', route: 'generative-ui/components-sub/markdown-mode',
     ideFile: 'frontend/app/generative-ui/components-sub/markdown-mode/page.tsx', startLine: 1, endLine: 14,
-    prompt: "Show me a card with a seats slider and a price label.",
+    prompt: 'Show me a card with a seats slider and a price label.',
+    prompts: ['Show me a card with a seats slider and a price label.', 'Show me a card with a storage slider and a monthly price label.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
@@ -140,14 +147,16 @@ export const PAGES_B = [
     id: 'components-standard-catalog', name: 'Generative UI - Components: Standard catalog', videoName: 'ComponentsStandardCatalog',
     docPath: 'generative-ui/components/standard-catalog', route: 'generative-ui/components-sub/standard-catalog',
     ideFile: 'frontend/app/generative-ui/components-sub/standard-catalog/page.tsx', startLine: 1, endLine: 20,
-    prompt: "Show a table of three plans, Starter 19 dollars 3 seats, Growth 49 dollars 10 seats, Business 99 dollars 25 seats, and a bar chart of the prices. No questions.",
+    prompt: 'Show a table of three plans, Starter 19 dollars 3 seats, Growth 49 dollars 10 seats, Business 99 dollars 25 seats, and a bar chart of the prices. No questions.',
+    prompts: ['Show a table of three plans, Starter 19 dollars 3 seats, Growth 49 dollars 10 seats, Business 99 dollars 25 seats, and a bar chart of the prices. No questions.', 'Show a table of three plans, Basic 15 dollars 2 seats, Pro 45 dollars 8 seats, Premium 120 dollars 30 seats, and a bar chart of the prices. No questions.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
     id: 'components-from-a2ui', name: 'Generative UI - Components: Adopt from A2UI', videoName: 'ComponentsFromA2UI',
     docPath: 'generative-ui/components/from-a2ui', route: 'generative-ui/components-sub/from-a2ui',
     ideFile: 'frontend/app/generative-ui/components-sub/from-a2ui/page.tsx', startLine: 1, endLine: 36,
-    prompt: "Render UI with two Airport components and an Arrow between them: SFO San Francisco, then JFK New York. No questions.",
+    prompt: 'Render UI with two Airport components and an Arrow between them: SFO San Francisco, then JFK New York. No questions.',
+    prompts: ['Render UI with two Airport components and an Arrow between them: SFO San Francisco, then JFK New York. No questions.', 'Render UI with two Airport components and an Arrow between them: LAX Los Angeles, then ORD Chicago. No questions.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
