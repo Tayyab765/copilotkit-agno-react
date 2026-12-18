@@ -402,13 +402,13 @@
    "child": false,
    "docPath": "generative-ui/json-render",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "links": [],
    "notes": [
-    "Note: the page says Not available for Agno yet, there is no Agno code to test."
+    "Note: the page says Not available for Agno yet; catalog.ts, registry.tsx, parseSpec and the agent are never shown (ADDED)."
    ],
-   "probed": false
+   "probed": true
   },
   {
    "id": "hashbrown",
@@ -418,13 +418,13 @@
    "child": false,
    "docPath": "generative-ui/hashbrown",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "links": [],
    "notes": [
-    "Note: the page says Not available for Agno yet, there is no Agno code to test."
+    "Note: the page says Not available for Agno yet; HashBrownDashboard, the UI kit and the agent are never shown (ADDED)."
    ],
-   "probed": false
+   "probed": true
   },
   {
    "id": "mcp-apps",

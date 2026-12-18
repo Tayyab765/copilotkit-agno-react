@@ -150,4 +150,29 @@ export const PAGES_B = [
     prompt: "Render UI with two Airport components and an Arrow between them: SFO San Francisco, then JFK New York. No questions.",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
+  {
+    id: 'json-render', name: 'Generative UI - JSON Render', videoName: 'JsonRender',
+    docPath: 'generative-ui/json-render', route: 'declarative-json-render',
+    ideFile: 'frontend/app/declarative-json-render/chat.tsx', startLine: 1, endLine: 22,
+    extraTabs: [
+      { filePath: 'frontend/app/declarative-json-render/json-render-renderer.tsx', startLine: 1, endLine: 54 },
+      { filePath: 'frontend/app/declarative-json-render/catalog.ts', startLine: 1, endLine: 22 },
+      { filePath: 'frontend/app/declarative-json-render/registry.tsx', startLine: 1, endLine: 40 },
+      { filePath: 'backend/pages/json-render/json_render_agent.py', startLine: 1, endLine: 26 },
+    ],
+    prompt: 'Show me total revenue with a bar chart of revenue by region.',
+    timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
+  },
+  {
+    id: 'hashbrown', name: 'Generative UI - Hashbrown', videoName: 'Hashbrown',
+    docPath: 'generative-ui/hashbrown', route: 'declarative-hashbrown',
+    ideFile: 'frontend/app/declarative-hashbrown/chat.tsx', startLine: 1, endLine: 22,
+    extraTabs: [
+      { filePath: 'frontend/app/declarative-hashbrown/hashbrown-renderer.tsx', startLine: 1, endLine: 113 },
+      { filePath: 'frontend/app/declarative-hashbrown/page.tsx', startLine: 1, endLine: 19 },
+      { filePath: 'backend/pages/hashbrown/hashbrown_agent.py', startLine: 1, endLine: 30 },
+    ],
+    prompt: 'Show me a sales summary with a revenue metric and a pie chart by segment.',
+    timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
+  },
 ];

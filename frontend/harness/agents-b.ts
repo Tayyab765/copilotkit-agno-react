@@ -10,5 +10,7 @@ export const harnessAgents: Record<string, HttpAgent> = {
   "tool-rendering": at("tool-rendering"), // generative-ui/tool-rendering (per-tool)
   "tool-rendering-default-catchall": at("tool-rendering-default-catchall"), // same page, default catch-all
   "tool-rendering-custom-catchall": at("tool-rendering-custom-catchall"), // same page, custom catch-all
+  "json-render": at("json-render"), // generative-ui/json-render
+  hashbrown: at("hashbrown"), // generative-ui/hashbrown
   default: at("default"), // generative-ui/components: the doc's provider and <CopilotChat /> name no agent
 };

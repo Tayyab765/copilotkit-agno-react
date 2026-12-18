@@ -51,6 +51,7 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilot
 - Standard catalog: the component links under `generative-ui/components/standard-catalog/*` are dead on the `.md` export.
 - Next.js dev "N Issues" badge (`CopilotKitProvider`'s `Date.now()` under `cacheComponents`) is hidden in `next.config.ts`.
 - Open, close, and feedback: `<CopilotSidebar defaultOpen={false} />` does not stay closed: the sidebar renders closed, then opens itself about 1 s after load (two probes, `@copilotkit/react-core` 1.93.0). The page's controlled `open` / `onOpenChange` keeps it closed, and the open/close buttons and thumbs feedback work.
+- JSON Render / Hashbrown: "Not available for Agno yet"; the frontend excerpts are framework-neutral and work, but `catalog.ts`, `registry.tsx`, `parseSpec`, `HashBrownDashboard`, the UI kit and an Agno agent are never shown (all `ADDED:`; the agents are quickstart-pattern Agno agents prompted for the documented output).
 
 ## Build-only
 

@@ -22,6 +22,7 @@ import {
   SCRIPTED,
 } from './agno.actions';
 
+import { dashboardTake } from './dashboard.actions';
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
 export const ACTION_MAP: Record<string, PageActionHandler> = {
   voice: runVoiceMicAction, // spoken through the fake mic (fakeMicWav)
@@ -44,6 +45,9 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'components-theming': runKeyboardSendAction,
   'components-standard-catalog': runKeyboardSendAction,
   'components-from-a2ui': runKeyboardSendAction,
+  // Answers are rendered UI (dashboard spec / hashbrown envelope), not plain assistant text.
+  'json-render': dashboardTake,
+  hashbrown: dashboardTake,
   'components-markdown-mode': runKeyboardSendAction,
   'components-transports': runKeyboardSendAction,
   'open-generative-ui': runOpenGenUiAction,

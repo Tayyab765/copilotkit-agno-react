@@ -18,6 +18,9 @@ g.mount(
 g.mount("a2ui-fixed-schema", "pages/a2ui-fixed/a2ui_fixed_agent.py")
 g.mount("declarative-gen-ui", "pages/a2ui-dynamic/a2ui_dynamic_agent.py")  # fails to import as published (FINDINGS)
 g.mount("mcp-apps", "pages/mcp-apps/mcp_apps_agent.py")
+# ADDED: JSON Render and Hashbrown say "Not available for Agno yet" and give no agent; quickstart-pattern agents
+g.mount("json-render", "pages/json-render/json_render_agent.py")
+g.mount("hashbrown", "pages/hashbrown/hashbrown_agent.py")
 # ADDED: the Open Generative UI route calls a "no-tools agent at /open-gen-ui/agui (see agent_server.py)"
 # that the page never shows; stand-in agent. Components and surfaces: provider names no agent ("default").
 g.mount(["open-gen-ui", "default"], "standin.py")
