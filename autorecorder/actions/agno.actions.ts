@@ -274,6 +274,9 @@ const keyboardSend: PageActionHandler = async (page, config, root, ctx) => {
       return null; // run over, nothing rendered: the reply checkpoint fails below
     }),
   ]).catch((e) => {
+    // The run ended with nothing on screen: on a components page with a second question, that is
+    // the case the fallback below is for, not a failed take.
+    if (RENDERS_SURFACE(config.id) && config.prompts?.[1] && /AgentSilentError/.test(String(e))) return null;
     ctx.fail(`No reply after a keyboard send: ${String(e).slice(0, 160)}`);
     return null;
   });
