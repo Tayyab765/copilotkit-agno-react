@@ -491,13 +491,13 @@
    "child": true,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     1
    ],
    "links": [],
    "notes": [
-    "Issue: the agent and page import modules the page never shows, and the agent step is LangGraph code."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "probed": false
   },
@@ -742,13 +742,13 @@
    "child": false,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     3
    ],
    "links": [],
    "notes": [
-    "Issue: no Agno agent anywhere on the page, the agent never reads or writes the shared state."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "probed": false
   },
@@ -760,13 +760,13 @@
    "child": false,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "links": [],
    "notes": [
-    "Issue: the canvas renders, but the agent never sees or changes its state."
+    "Team doc (2026-12-20): ✅ Working (was ❌). Team doc note: the canvas renders, but the agent never sees or changes its state."
    ],
    "probed": false
   },

@@ -652,13 +652,13 @@
    "id": "a2ui-dynamic",
    "label": "Dynamic Schema A2UI",
    "group": "A2UI",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/agno/generative-ui/a2ui/dynamic-schema",
    "route": "/declarative-gen-ui",
    "prompt": "Show my team performance.",
    "notes": [
-    "Issue: the agent and page import modules the page never shows, and the agent step is LangGraph code."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     1
@@ -938,13 +938,13 @@
    "id": "shared-state",
    "label": "Shared State",
    "group": "Shared state",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/agno/shared-state",
    "route": "/shared-state-read-write",
    "prompt": "What is my name and which language do I prefer? Also add a note that I love hiking.",
    "notes": [
-    "Issue: no Agno agent anywhere on the page, the agent never reads or writes the shared state."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     3
@@ -966,13 +966,13 @@
    "id": "rendering-in-app",
    "label": "Render agent state in your app",
    "group": "Shared state",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/agno/shared-state/rendering-in-app",
    "route": "/shared-state/rendering-in-app/harness",
    "prompt": "What is in my Project launch?",
    "notes": [
-    "Issue: the canvas renders, but the agent never sees or changes its state."
+    "Team doc (2026-12-20): ✅ Working (was ❌). Team doc note: the canvas renders, but the agent never sees or changes its state."
    ],
    "findings": [
     4
