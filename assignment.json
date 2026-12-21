@@ -491,13 +491,14 @@
    "child": true,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
-    1
+    1,
+    5
    ],
    "links": [],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the dashboard never renders (A2UI render error), because the page's Zod 4 definitions crash CopilotKit's Zod 3 A2UI packages."
    ],
    "probed": false
   },

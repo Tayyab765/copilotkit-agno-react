@@ -652,16 +652,17 @@
    "id": "a2ui-dynamic",
    "label": "Dynamic Schema A2UI",
    "group": "A2UI",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/agno/generative-ui/a2ui/dynamic-schema",
    "route": "/declarative-gen-ui",
    "prompt": "Show my team performance.",
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the dashboard never renders (A2UI render error), because the page's Zod 4 definitions crash CopilotKit's Zod 3 A2UI packages."
    ],
    "findings": [
-    1
+    1,
+    5
    ],
    "files": [
     {
@@ -838,7 +839,7 @@
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/agno/generative-ui/components/state-and-actions",
    "route": "/generative-ui/components-sub/state-and-actions",
-   "prompt": "Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.",
+   "prompt": "Show me a product card for the Trail Runner shoe, product id trail-runner.",
    "notes": [],
    "findings": [],
    "files": [

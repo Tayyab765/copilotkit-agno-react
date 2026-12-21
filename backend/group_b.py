@@ -16,7 +16,9 @@ g.mount(
 )
 # Code-tab agents, at the paths their Code-tab route.ts files call (`${AGENT_URL}/<name>/agui`)
 g.mount("a2ui-fixed-schema", "pages/a2ui-fixed/a2ui_fixed_agent.py")
-g.mount("declarative-gen-ui", "pages/a2ui-dynamic/a2ui_dynamic_agent.py")  # fails to import as published (FINDINGS)
+# Dynamic Schema: the Code tab agent (a2ui_dynamic_agent.py) fails to import as published (FINDINGS #1);
+# the served copy is written from the page's "The A2UI agent tool" and "Agent setup" instructions
+g.mount("declarative-gen-ui", "pages/a2ui-dynamic/a2ui_dynamic_agent_fix.py")
 g.mount("mcp-apps", "pages/mcp-apps/mcp_apps_agent.py")
 # ADDED: JSON Render and Hashbrown say "Not available for Agno yet" and give no agent; quickstart-pattern agents
 g.mount("json-render", "pages/json-render/json_render_agent.py")

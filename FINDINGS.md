@@ -10,7 +10,13 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilot
 
 **#1** The agent and the page import modules that the page never shows, and the agent step is LangGraph code.
 - **Doc:** the Code tab's `page.tsx` has `import { Chat } from "./chat";`, `renderers.tsx` imports `../_components/card`, `../_components/badge` and `../_components/button`, and `a2ui_dynamic_agent.py` imports `from _shared.a2ui_sales import (...)`, `from agents._header_forwarding import get_forwarded_headers` and `from tools import (RENDER_A2UI_TOOL_SCHEMA, build_a2ui_operations_from_tool_call)`. The A2UI tool step shows only `from ag_ui_langgraph import get_a2ui_tools`.
-- **Result:** the frontend runs only with the missing `chat.tsx` and `_components/*` added by hand. The agent fails on import (`group_b` logs `FAILED` for `declarative-gen-ui`), so no surface renders. An Agno A2UI agent would have to be guessed.
+- **Result:** the frontend runs only with the missing `chat.tsx` and `_components/*` added by hand. The Code tab's agent fails on import: `ModuleNotFoundError: No module named '_shared'`, so its endpoint returns 404. For non-LangChain agents the page only says to "define a `generate_a2ui` tool that calls a second model and returns an `a2ui_operations` container" and links a TypeScript example.
+- **Confirmed by harness:** an Agno agent written from that sentence (`backend/pages/a2ui-dynamic/a2ui_dynamic_agent_fix.py`, the one served) runs and returns valid operations; the page then stops at #5.
+
+**#5** Every surface crashes in the renderer, because the page's catalog definitions use Zod 4 and the A2UI packages use Zod 3.
+- **Doc:** `definitions.ts` has `import { z } from "zod";`. The page names no Zod version; a plain install gives Zod 4 (4.6.7).
+- **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')`, thrown in `PayloadValidator.validateComponent` (`@a2ui/web_core` 0.15.0), on all four prompts tried (`@copilotkit/a2ui-renderer` 1.93.1, which depends on `zod` `^3.25.75`). The agent also receives `{}` as the schema of every custom component.
+- **Confirmed by harness:** with `import { z } from "zod/v3";` (test only, reverted) the same agent's surfaces render on all four prompts.
 
 ### [A2UI: advanced](https://docs.copilotkit.ai/agno/generative-ui/a2ui/advanced)
 

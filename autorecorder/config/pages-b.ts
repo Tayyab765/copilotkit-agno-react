@@ -124,8 +124,8 @@ export const PAGES_B = [
     id: 'components-state-actions', name: 'Generative UI - Components: State and actions', videoName: 'ComponentsStateActions',
     docPath: 'generative-ui/components/state-and-actions', route: 'generative-ui/components-sub/state-and-actions',
     ideFile: 'frontend/app/generative-ui/components-sub/state-and-actions/catalog.tsx', startLine: 16, endLine: 53,
-    prompt: 'Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.',
-    prompts: ['Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.', 'Show me product cards for productId boot-1 named Summit and productId boot-2 named Ridge.'], // [1]: asked only when the first renders nothing
+    prompt: 'Show me a product card for the Trail Runner shoe, product id trail-runner.',
+    prompts: ['Show me a product card for the Trail Runner shoe, product id trail-runner.', 'Show me a product card for the Trail Runner shoe, product id trail-runner.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 60000, replyStreamMs: 60000 },
   },
   {
